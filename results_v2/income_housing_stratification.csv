@@ -1,0 +1,8 @@
+income_quartile,housing_regime,n_origins,older_pop,day14_flat_pct,day14_phys_pct,night23_flat_pct,night23_phys_pct,bf23_flat_pct,mean_hot_nights
+Q1 (Lowest),PRH-dominant (>=50%),151,346835.0,11.77,10.77,10.33,9.33,6.34,17.8
+Q1 (Lowest),Private/Mixed (<50%),444,160026.0,33.24,32.26,21.47,20.69,14.99,18.1
+Q2,PRH-dominant (>=50%),58,129520.0,13.83,11.24,11.23,8.64,11.09,17.2
+Q2,Private/Mixed (<50%),534,285806.0,17.85,16.46,13.47,11.97,9.63,17.9
+Q3,PRH-dominant (>=50%),5,8806.0,0.0,0.0,0.0,0.0,0.0,17.5
+Q3,Private/Mixed (<50%),575,285166.0,10.98,9.23,8.19,6.99,5.28,17.1
+Q4 (Highest),Private/Mixed (<50%),573,233876.0,10.98,9.13,8.08,6.23,5.72,20.8

@@ -1,0 +1,543 @@
+% !TEX program = xelatex
+% MHCD7001 Individual Term Paper / Working Manuscript
+% Author: Danyang Zhang (UID: 3030139130), Department of Urban Planning and Design, HKU
+% Compile complete:  xelatex main && bibtex main && xelatex main && xelatex main
+% Compile main-only: xelatex -jobname=HK_heat_shelters_term_paper_main_only "\def\noappendix{}\input{main.tex}"
+
+\documentclass[10pt,a4paper]{article}
+
+\newif\ifincludeappendix
+\ifdefined\noappendix
+  \includeappendixfalse
+\else
+  \includeappendixtrue
+\fi
+
+% A4 = 21.0 x 29.7 cm; margins 2.0 cm L/R => textwidth = 17.0 cm
+\usepackage[top=1.85cm, bottom=1.85cm, left=2.0cm, right=2.0cm, headheight=14pt]{geometry}
+
+% Matched Palatino typography (1:1 match with Palatino Linotype in all 5 figures)
+\usepackage{amsmath,amssymb}
+\usepackage{mathpazo}
+\usepackage[no-math]{fontspec}
+\setmainfont{Palatino Linotype}[
+  BoldFont = {Palatino Linotype Bold},
+  ItalicFont = {Palatino Linotype Italic},
+  BoldItalicFont = {Palatino Linotype Bold Italic}
+]
+\usepackage{microtype}
+
+% Tables, figures, colors, spacing, links
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage[labelfont={bf,small},textfont={small},labelsep=period,skip=3.5pt]{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[round,authoryear]{natbib}
+\usepackage[colorlinks=true,linkcolor=hkunavy,citecolor=hkunavy,urlcolor=hkuslate]{hyperref}
+
+% Harmonized Nature Cities / Lancet Planetary Health color palette
+\definecolor{hkunavy}{HTML}{1B365D}
+\definecolor{hkuslate}{HTML}{3A7CA5}
+\definecolor{hkuterra}{HTML}{C84B31}
+\definecolor{hkuteel}{HTML}{2A8C82}
+\definecolor{hkuink}{HTML}{1E293B}
+\definecolor{hkumuted}{HTML}{64748B}
+\definecolor{hkubg}{HTML}{F5F7FA}
+\definecolor{hkuline}{HTML}{CBD5E1}
+
+\color{hkuink}
+\setstretch{1.07}
+\setlength{\parskip}{2.7pt}
+\setlength{\parindent}{0pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.80}
+\emergencystretch=1.5em
+
+% Section styling
+\titleformat{\section}
+  {\large\bfseries\color{hkunavy}}
+  {\thesection.}{0.55em}{}
+  [\vspace{1pt}{\color{hkuline}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{8pt}{3.5pt}
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{hkuink}}
+  {\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{5.5pt}{1.8pt}
+
+% Header and footer (clean page numbers only, no running headers)
+\pagestyle{plain}
+
+% Clean column types
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\begin{document}
+
+% =====================================================================
+% PAGE 1: TITLE PAGE & STRUCTURED ABSTRACT
+% =====================================================================
+\thispagestyle{empty}
+
+{\noindent\footnotesize\bfseries\color{hkuslate}%
+MHCD7001: DESIGN, SURVEY AND MODELLING FOR URBAN HEALTH \quad\textbar\quad 1 DECEMBER 2026}
+\vspace{2pt}
+{\color{hkunavy}\hrule height 1.4pt}
+\vspace{16pt}
+
+{\noindent\LARGE\bfseries\color{hkunavy}\setstretch{1.16}%
+Vertical Barriers, Nocturnal Closures, and Housing Inequity:\\[3pt]
+Physiological 3D Accessibility of Hong Kong's Temporary Heat Shelters for Older Adults\par}
+
+\vspace{14pt}
+{\noindent\normalsize\bfseries Danyang Zhang} \quad {\small\color{hkumuted}(UID: 3030139130)}
+
+\vspace{14pt}
+\noindent\colorbox{hkubg}{%
+\begin{minipage}{\dimexpr\textwidth-2\fboxsep\relax}
+\vspace{6pt}
+{\noindent\normalsize\bfseries\color{hkunavy}Abstract}\vspace{4pt}
+
+\small\setstretch{1.15}
+Summer nights in Hong Kong have become noticeably warmer over the past forty years, increasing overnight heat stress for adults aged 65 and older. Although 27 temporary heat shelters open during Very Hot Weather Warnings, 8 of them close by 22:00. Standard flat 720 m buffers also overlook hillside slopes, locked night gates, and stepped approaches. Joining four public HKSAR datasets on the HK1980 Grid covering 1,451,444 older residents, I traced 15-minute access down to step-free routes at 23:00, estimated district-clustered models across 1,744 areas, screened every two-hall option, and walked four routes on 30 November 2026.
+
+Flat 720 m circles include 26.8\% of older adults, whereas street access drops to 15.2\% by day, 10.0\% at 23:00, and 7.4\% on step-free night paths. Over 1.34 million seniors fall outside 15-minute step-free reach at night. Controlling for older density ($\text{aOR} = 2.42$, $p < 0.001$) and solo living ($\text{aOR} = 1.55$, $p = 0.002$) removes the apparent pro-poor tilt. In the lowest income quartile, public-rental residents get under half the night coverage of private blocks (9.3\% vs.\ 20.7\%). Field walks verified a 21:46 Lam Tin climb beside an escalator under repair, ground entry at Lai Kok (07:48), and limited signage. Activating unused halls overnight nearly doubles two-site reach over extending daytime centres, anchored by Lai Kok Community Hall. Full replication code and Appendix~S1-S3 data tables are openly available at \url{https://github.com/ACC-zdy/HK_heat_shelters}.
+
+\vspace{6pt}
+{\footnotesize\textbf{Keywords:} Urban heat adaptation; Cooling centres; 3D physiological accessibility; Older adults; Public housing equity; Field audit; Hong Kong}
+\vspace{6pt}
+\end{minipage}}
+
+\vspace{10pt}
+\noindent\begin{minipage}{\textwidth}
+\small\setstretch{1.16}\color{hkumuted}\textbf{Key Urban Health Takeaways:}
+\begin{itemize}[leftmargin=1.3em,itemsep=4pt,topsep=4pt]
+  \item Flat 720 m circles overstate step-free night reach more than threefold (26.8\% vs.\ 7.4\%), while walks confirmed 21-minute climbs and limited signage.
+  \item Controlling for density shows that 346,835 poor seniors in public estates receive less than half the night shelter reach of private-block residents.
+  \item Across 3,081 candidate pairs, step-free Lai Kok Community Hall stands out as the core site for two-hall overnight expansion.
+\end{itemize}
+\end{minipage}
+
+\newpage
+\setcounter{page}{2}
+
+% =====================================================================
+% SECTION 1: INTRODUCTION
+% =====================================================================
+\section{Introduction}
+
+Nighttime temperatures in Hong Kong have risen steadily over the past four decades. Very Hot Days ($T_{\max} \ge 33.0\,^\circ\text{C}$) at Hong Kong Observatory (HKO) Headquarters increased from 8.3 per year during 1981-1990 to 53.0 during 2021-2025 \citep{hko2026}. Hot Nights ($T_{\min} \ge 28.0\,^\circ\text{C}$) rose from 15.0 to 54.6 per year, with 47.6 arriving in consecutive streaks. Warm night air delays physical recovery, raising cardiovascular and respiratory mortality after age 65 \citep{he2022,ho2023,guo2026} and associating with faster biological aging \citep{chen2025}. Older adults now number 1,451,444, forming 19.6\% of Hong Kong's 7.41 million land population \citep{censtatd2021}.
+
+Housing conditions shape how residents cope with heat \citep{barton2006,gilescorti2016,nieuwenhuijsen2018}. Under the access framework of \citet{penchansky1981}, cooling shelters assist seniors who limit home air-conditioning to curb electricity costs \citep{chan2012,liu2020,lai2023}. Research from North America and Europe shows that flat map buffers overlook evening closures and stepped approaches \citep{fraser2017,fraser2018,watkins2024,dearman2025,mezaparra2026}. During warnings, the Home Affairs Department (HAD) opens 19 overnight shelters (22:30-08:00) and 8 daytime halls closing by 22:00, leaving nearly 90 community halls unused \citep{had2026}. Local research has audited shelter interiors \citep{greenpeace2025} and neighborhood heat risk \citep{goggins2012,hua2021}, but citywide work has not joined 3D terrain, night closures, and housing tenure. I test how much 15-minute reach falls across 3D barriers and walked corridors, whether public estates remain underserved after density controls, and which unused hall pairs yield the best step-free equity gains.
+
+% =====================================================================
+% SECTION 2: METHODOLOGY
+% =====================================================================
+\section{Methodology}
+
+\subsection{Official Datasets and Nocturnal Heat Mapping}
+Four open HKSAR datasets were aligned on the HK1980 Grid as of 27 October 2026. Small-area census tables map 1,746 populated Large Subunit Groups (LSUGs) onto 2,342 residential origin points covering 1,451,444 older adults and 7,411,945 land residents \citep{censtatd2021}. Pedestrian links use the Lands Department 3D network containing slopes, stairs, lifts, barrier flags, and gate hours \citep{landsd2026}. Facility records track 115 reconciled HAD halls: 19 overnight shelters, 8 daytime venues, 79 candidates, and 9 excluded venues \citep{had2026}. Climate data draw on 38 active HKO stations (2021-2025) alongside the 1980-2025 Headquarters series \citep{hko2026}.
+
+Raw Hot Night counts vary sharply around $28.0\,^\circ\text{C}$. I therefore interpolated June-September mean nocturnal $T_{\min}$ across each LSUG using elevation regression with inverse-distance weighting ($p = 2$) of residuals. Leave-one-out cross-validation yielded a lapse rate of $-0.618\,^\circ\text{C}$ per 100 m and $R^2 = 0.893$ ($\text{RMSE} = 0.435\,^\circ\text{C}$, $\text{MAE} = 0.288\,^\circ\text{C}$), far stronger than raw Hot Night counts ($R^2 = 0.177$).
+
+\subsection{Five-Stage Cascade, Statistical Models, Pareto Search, and Field Audit}
+Trips used a 15-minute (900 s) walking ceiling at $v_0 = 0.8\,\text{m\,s}^{-1}$ (720 m flat equivalent) under Tobler slope scaling \citep{tobler1993,higgins2021}. Five filters isolate where coverage falls. Starting from 720 m flat circles around all 27 shelters, paths first snap onto 14:00 3D streets. Next come road slopes, stair speeds ($0.30\,\text{m\,s}^{-1}$ up and $0.40\,\text{m\,s}^{-1}$ down), and 30 s lift waits. Night rules then lock gated routes at 23:00 and close the 8 daytime halls. The final step restricts paths and entrances to barrier-free links. Sensitivity tests varied stair penalties, lift waits, and gait speeds ($0.6$-$1.0\,\text{m\,s}^{-1}$).
+
+District-clustered logistic regressions ($n = 1,744$ complete-income LSUGs) test $\ge 50\%$ night reach against 1-SD covariates: income, PRH share, solo living, shared rooms, older share, log older density, elevation, and summer $T_{\min}$. Because OLS residuals clustered spatially (Moran's $I = 0.624$, $p = 0.005$), an 18-district fixed-effects OLS model also tested log distance with HC3 errors. Exhaustive checks compared all 28 daytime-extension pairs with all 3,081 candidate pairs on older reach, Q1 PRH reach, Q1 heat excess above $25\,^\circ\text{C}$, and step-free gain. On 30 November 2026 (14:25-18:26), I walked four corridors around Lai Kok (H072), Wong Tai Sin to Chuk Yuen (H013-H010), Lam Tin East (H067), and Centre Street to Sai Ying Pun (H099), logging times, steps, ramps or lifts, seating, lighting, signs, and Amap hours.
+
+% =====================================================================
+% SECTION 3: RESULTS
+% =====================================================================
+\section{Results}
+
+\subsection{Thermal Escalation and the Five-Stage Accessibility Drop}
+Shelter coverage shrinks across all five stages reported in Table~\ref{tab:cascade} and Figure~\ref{fig:cascade}. Flat 720 m buffers cover 26.8\% of older adults (388,395 residents), whereas routing on 14:00 3D streets lowers reach to 15.2\% (-168,482 residents). Adding slope and stair penalties brings daytime coverage down to 13.7\% (198,273 residents).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../figures/fig1_cascade_climate.pdf}
+  \caption{\textbf{Escalating urban heat hazard and five-stage shelter accessibility contraction.} (a) Annual Hot Nights ($T_{\min} \ge 28.0\,^\circ\text{C}$) and Very Hot Days ($T_{\max} \ge 33.0\,^\circ\text{C}$) at Hong Kong Observatory Headquarters, 1981-2025 \citep{hko2026}. (b) Progressive contraction of 15-minute coverage across 1,451,444 older adults from 2D proximity (26.8\%) to step-free overnight physiological access (7.4\%).}
+  \label{fig:cascade}
+\end{figure}
+
+At 23:00, physiological reach drops to 10.0\% of older adults (145,376 people), or 9.0\% territory-wide. Closing the 8 daytime halls accounts for 3.39 points (49,226 people), while gate locks remove 0.25 points (3,671 people). Step-free rules further cut night access to 7.4\%, keeping 1,344,470 seniors out of range (Table~\ref{tab:cascade}). Changing stair and lift penalties alters the 23:00 figure by just 0.10 points (10.06\% vs.\ 9.96\%, Supplementary Table~S2), showing that road slope causes most terrain loss. At $0.6\,\text{m\,s}^{-1}$, night reach falls to 6.4\%. Covered seniors at 23:00 still walk 98.8\% of distance outdoors, with 35.3\% climbing stairs and 17.4\% climbing at least 10 m (mean 5.60 m).
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Five-stage 15-minute accessibility cascade and physiological route micro-audit ($N = 1,451,444$ older adults).}}
+\label{tab:cascade}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{5.6cm}C{0.85cm}R{1.75cm}R{1.25cm}R{1.35cm}R{1.85cm}R{2.25cm}@{}}
+\toprule
+\textbf{Accessibility Stage / Scenario} & \textbf{Sites} & \textbf{Older Cov.} & \textbf{Older \%} & \textbf{All-Pop \%} & \textbf{Older Uncov.} & \textbf{Stage Loss} \\
+\midrule
+1. Straight-line 720 m (2D proximity) & 27 & 388,395 & 26.8\% & 25.2\% & 1,063,049 & Reference \\
+2. Flat 3D network, 14:00 (0.8 m/s) & 27 & 219,913 & 15.2\% & 14.0\% & 1,231,531 & $-168,482$ \\
+3. Physiological 3D, 14:00 (slope+stair+lift) & 27 & 198,273 & 13.7\% & 12.5\% & 1,253,171 & $-21,641$ \\
+\quad \textit{Decomp.: Phys. 3D, 23:00 (all 27 open)} & \textit{27} & \textit{194,602} & \textit{13.4\%} & \textit{12.2\%} & \textit{1,256,842} & \textit{$-3,671$ (gates)} \\
+4. Physiological 3D, 23:00 (overnight) & 19 & 145,376 & 10.0\% & 9.0\% & 1,306,068 & $-49,226$ (sites) \\
+\quad \textit{Reference: Flat 3D, 23:00 (overnight)} & \textit{19} & \textit{165,494} & \textit{11.4\%} & \textit{10.3\%} & \textit{1,285,950} & \textit{$-20,118$ (topo.)} \\
+5. Step-free physiological 3D, 23:00 & 19 & 106,974 & 7.4\% & 6.4\% & 1,344,470 & $-38,402$ \\
+\midrule
+\multicolumn{7}{@{}L{16.8cm}@{}}{\scriptsize\textbf{Route Micro-Audit (Phys. 3D Covered Older Adults):} 14:00 ($n = 333$ origins): 36.5\% stairs, 8.8\% lifts, 13.2\% climb $\ge 10\text{ m}$ (mean 4.88 m), 98.0\% outdoors. 23:00 ($n = 266$ origins): 35.3\% stairs, 10.3\% lifts, 17.4\% climb $\ge 10\text{ m}$ (mean 5.60 m), 98.8\% outdoors.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{District Gaps and Micro-Scale 3D Mechanisms}
+Overnight shelter coverage varies substantially across the 18 districts (Figure~\ref{fig:districts}; Supplementary Table~S3). Compact older urban districts lead at 23:00, topped by Wan Chai at 32.1\%, Yau Tsim Mong at 17.6\%, and Sham Shui Po at 16.8\%. By contrast, Islands records 0.0\% coverage (26,506 unserved), Tuen Mun 4.0\% (93,474), and Eastern 5.5\% (119,081). Kwun Tong sits at 4.2\% with the largest unserved older count at 137,856 residents, ahead of Sha Tin (126,492) and Kwai Tsing (100,958).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.91\textwidth]{../figures/fig2_territory_districts.pdf}
+  \caption{\textbf{Spatial mismatch between nocturnal heat hazard and 18-district shelter accessibility.} (a) Elevation-adjusted summer mean nocturnal $T_{\min}$ (LOOCV $R^2 = 0.893$) with 19 overnight shelters and 8 daytime-only venues; inset details Kowloon and northern Hong Kong Island. (b) Daytime (14:00) versus overnight (23:00) physiological coverage and uncovered older burden by district.}
+  \label{fig:districts}
+\end{figure}
+
+Figure~\ref{fig:micro} shows the local street layout behind these gaps. Steep paths in Central and Western lower reach from 24.4\% to 12.7\%. Around Lam Tin (East) Hall (H067), hillside stairs exclude 21,421 of 27,390 seniors inside 720 m, leaving 5,969 inside range (Figure~\ref{fig:micro}a). Closures after 22:00 cut reach sharply in Tai Po (39.2\% to 9.6\%), Wong Tai Sin (30.6\% to 7.3\%), and Sai Kung (20.5\% to 10.8\%). Near Chek Lap Kok (55.6 Hot Nights/yr), highways sever Tung Chung Hall (H023): 7,363 seniors live inside 720 m, yet detours stretch 146.4 m straight line into 898.4 m (6.1-fold) for 0.0\% reach (Figure~\ref{fig:micro}b). Step-free night coverage hits 0.0\% in Islands, Yau Tsim Mong, and Kwai Tsing, where Kwai Shing Hall (H105) sits on a podium without a barrier-free lift.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.93\textwidth]{../figures/fig5_micro_mechanisms.pdf}
+  \caption{\textbf{Micro-scale 3D mechanisms behind exclusion and consensus expansion.} (a) Hillside stairways around Lam Tin (East) (H067) exclude 21,421 nearby older adults. (b) Superblock road segregation around Tung Chung (H023) imposes a 6.1-fold detour (0\% access). (c) Ground-level Lai Kok Community Hall (H072) captures 20,597 newly covered older adults (13,074 in Q1 PRH) across a flat estate basin.}
+  \label{fig:micro}
+\end{figure}
+
+\subsection{Ecological Confounding and the Public-Rental Housing Paradox}
+Unadjusted models across 1,744 LSUGs make shelter access look pro-poor ($\text{OR} = 0.60$, $p = 0.030$) and heat-targeted ($\text{OR} = 2.40$, $p < 0.001$; Figure~\ref{fig:equity}b). Adding older density ($\text{aOR} = 2.42$, 95\% CI 1.80-3.25, $p < 0.001$) and solo living ($\text{aOR} = 1.55$, 95\% CI 1.17-2.05, $p = 0.002$) removes any effect for income ($\text{aOR} = 0.86$, $p = 0.563$) and summer $T_{\min}$ ($\text{aOR} = 1.30$, $p = 0.345$; Supplementary Table~S1). Within-district fixed-effects OLS ($R^2 = 0.344$) points in the other direction: a 1-SD higher PRH share adds 4.5\% to walking distance ($p = 0.004$) and higher older share adds 3.0\% ($p = 0.036$).
+
+Within the lowest quartile (Q1, median $\le \text{HK\$}21,718/\text{month}$, 506,861 seniors), housing splits show a \textbf{Public-Rental Housing Paradox} (Figure~\ref{fig:equity}a). Poor seniors in older private tenements receive 32.3\% daytime, 20.7\% overnight, and 15.0\% step-free coverage. The 346,835 poor seniors in PRH estates (68.4\% of Q1) receive only 10.8\%, 9.3\%, and 6.3\%. In the warmest quartile ($T_{\min} \ge 26.85\,^\circ\text{C}$), 42,310 Q1 seniors lack night reach, with 88.8\% (13,611 of 15,322) in Q1 PRH. Seniors in shared rooms (254,754 people) get 9.5\% night and 5.9\% step-free reach.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../figures/fig3_equity_forest.pdf}
+  \caption{\textbf{The Public-Rental Housing Paradox and ecological confounding.} (a) Physiological 15-minute reach across income quartiles and housing regimes, revealing a 3.0-fold daytime and 2.2-fold nighttime disparity inside Q1. (b) Unadjusted versus adjusted logistic odds ratios (per 1 SD, 18-district clustered 95\% CIs, $n = 1,744$ LSUGs) for 23:00 physiological coverage.}
+  \label{fig:equity}
+\end{figure}
+
+\subsection{Multi-Objective Pareto Portfolios}
+Opening idle community halls overnight adds more coverage than extending daytime centres on every measure in Figure~\ref{fig:pareto} and Table~\ref{tab:pareto}. Two candidate halls reach up to 35,613 seniors compared with 19,806 when extending two daytime venues, and add 20,262-23,561 Q1 PRH residents against just 1,941. Across eight added sites, candidate halls raise citywide night reach to 17.9\% (+114,117) versus 13.4\% (+49,226) from extending all daytime venues.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.91\textwidth]{../figures/fig4_pareto_deployment.pdf}
+  \caption{\textbf{Exact efficiency-equity Pareto frontier and consensus deployment.} (a) Enumeration of 28 extension pairs versus 3,081 hall-activation pairs showing the 5-pair Pareto frontier (green star marks Chuk Yuen + Lai Kok knee-point and top step-free optimum). (b) Spatial layout of consensus anchor Lai Kok (H072) and four policy-lever partners, with an inset tracking cumulative 8-site returns.}
+  \label{fig:pareto}
+\end{figure}
+
+\textbf{Lai Kok Community Hall (H072)} anchors all five frontier pairs, covering 20,597 seniors alone with 13,074 in Q1 PRH estates (Figure~\ref{fig:micro}c). Partner selection in Table~\ref{tab:pareto} reflects local policy goals. \textit{Chuk Yuen CC (H010)} provides the balanced knee and largest step-free gain (+35,089 overall, +36,643 step-free). \textit{On Ting/Yau Oi CC (H100)} leads Q1 heat protection (+43.8k person-$^\circ\text{C}$). \textit{Cheung Ching CH (H049)} yields the largest Q1 PRH equity gain (+23,561) and ends Kwai Tsing's 0.0\% step-free gap, whereas \textit{Aldrich Bay CH (H034)} maximizes total headcount (+35,613).
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Multi-objective Pareto decision menu for two-site overnight expansion (23:00 physiological 3D access).}}
+\label{tab:pareto}
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}L{5.1cm}L{2.2cm}R{1.45cm}R{1.4cm}R{1.75cm}R{1.45cm}L{1.95cm}@{}}
+\toprule
+\textbf{Two-Site Portfolio (IDs)} & \textbf{Districts} & \textbf{+Older Phys.} & \textbf{+Q1 PRH} & \textbf{+Q1 Heat ($^\circ\text{C}$)} & \textbf{+Step-Free} & \textbf{Policy Role} \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Daytime-to-Overnight Extension Benchmark (best of 28 pairs)}} \\
+WTS CC + Tung Tau CC (H013, H026) & WTS, WTS & 19,806 & 1,941 & 21,416 & 16,460 & Max ext. phys. \\
+Tung Tau + Tai Wo NCC (H026, H112) & WTS, Tai Po & 19,596 & 774 & 22,000 & 19,318 & Max ext. BF \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Hall Activation Pareto Frontier (exact optima among 3,081 pairs; all anchored on Lai Kok H072)}} \\
+\textbf{Lai Kok + Chuk Yuen (H072, H010)} & \textbf{SSP, WTS} & \textbf{35,089} & \textbf{20,262} & \textbf{38,782} & \textbf{36,643} & \textbf{Knee / \#1 BF} \\
+Lai Kok + Aldrich Bay (H072, H034) & SSP, Eastern & 35,613 & 13,074 & 30,335 & 35,827 & \#1 Total eff. \\
+Lai Kok + Tai Wo Hau (H072, H094) & SSP, Kwai Tsing & 33,081 & 22,502 & 34,702 & 33,735 & Mid-frontier \\
+Lai Kok + On Ting/Yau Oi (H072, H100) & SSP, Tuen Mun & 32,547 & 23,496 & 43,810 & 33,201 & \#1 Heat-Q1 \\
+Lai Kok + Cheung Ching (H072, H049) & SSP, Kwai Tsing & 31,232 & 23,561 & 38,004 & 31,886 & \#1 Q1-PRH \\
+\bottomrule
+\multicolumn{7}{@{}L{16.8cm}@{}}{\scriptsize\textit{Notes:} +Q1 Heat equals newly covered Q1 seniors multiplied by local summer nocturnal $T_{\min}$ excess above $25\,^\circ\text{C}$ (person-$^\circ\text{C}$). +Step-Free evaluates barrier-free 23:00 gain. Abbreviations: WTS = Wong Tai Sin; SSP = Sham Shui Po; BF = barrier-free.}
+\end{tabular}
+\end{table}
+
+\subsection{Field Validation, Indoor Bypasses, and Micro-Scale Amenities}
+Walks on 30 November 2026 supported the 3D travel times while showing practical gaps in route maps (Figure~\ref{fig:field}; Table~\ref{tab:field_audit}). At Lai Kok (H072), covered level walkways led to the ground-floor ramp in 07:48 with zero steps (Figure~\ref{fig:field}a). On Wong Tai Sin to Chuk Yuen (H013-H010, 18:10 vs.\ 23.6 min modeled), Temple Mall lifts bypassed all 53 outdoor steps by day (Figure~\ref{fig:field}c), yet map records close the mall at 23:30. Along Lam Tin East (H067), the 93-step climb took 21:46, matching the 21.6 min model while Tak Tin Plaza escalator E1 stood under repair (Figure~\ref{fig:field}d-e). Centre Street Escalator lowered the Sai Ying Pun (H099) trip to 05:17 and displayed the sole on-site closing plaque (06:00-00:15; Figure~\ref{fig:field}f).
+
+Working ramps and lifts were present at H072, H013, and H010 (Figure~\ref{fig:amenities}a-c). Estate walks through Lai Kok, Wong Tai Sin, and Lam Tin had 40\%-80\% shade cover, public benches, and dusk lighting (Figure~\ref{fig:amenities}d-e), whereas Centre Street stairs had 40\% shade and no roadside benches (Figure~\ref{fig:amenities}f). Mall closing times went unposted on-site and came from Amap. Official shelter signs appeared inside H013 (Figure~\ref{fig:field}b), while signs at H067 went unrecorded and H099's evening entrance door could not be found.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.87\textwidth]{../figures/fig6_field_audit.pdf}
+  \caption{\textbf{Four-corridor field validation and operational signage audit (30 November 2026).} (a) Ground-level entry and lack of heat signage at consensus anchor Lai Kok (H072). (b) Official daytime shelter rest-area notice inside Wong Tai Sin (H013, closes 22:00). (c) Unmapped indoor lift bypass in Temple Mall reducing outdoor 53 steps to 0 (06:30-23:30 map hours). (d) Steep 93-step ascent along the Lam Tin (H067) corridor (21:46 timed walk). (e) Daytime maintenance closure notice on Tak Tin Plaza escalator E1. (f) Posted 06:00-00:15 plaque at Centre Street Escalator, the sole corridor displaying closing hours on-site.}
+  \label{fig:field}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.87\textwidth]{../figures/fig7_field_amenities.pdf}
+  \caption{\textbf{Field audit of barrier-free entrance ramps, lifts, rest seating, shade, and evening lighting (30 November 2026).} (a) Concrete dual-rail wheelchair ramp beside steps at Lai Kok (H072). (b) Covered ramp and tactile paving at Wong Tai Sin (H013). (c) Interior lift beside stairs at Chuk Yuen (H010). (d) Illuminated covered walkway and seating at dusk in Lai Kok (17:24). (e) Shaded outdoor rest gazebos and benches mid-climb in Lam Tin (14:50; 80\% shade). (f) Lit evening Centre Street staircase corridor (18:26) lacking roadside rest benches.}
+  \label{fig:amenities}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Model-predicted versus field-audited travel time, vertical barriers, micro-scale amenities, and signage (30 November 2026).}}
+\label{tab:field_audit}
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}L{2.85cm}C{1.55cm}C{1.40cm}C{1.60cm}L{2.75cm}L{2.35cm}L{3.30cm}@{}}
+\toprule
+\textbf{Corridor (ID)} & \textbf{Model (min)} & \textbf{Field Walk} & \textbf{Forced Steps} & \textbf{Hours (Sign vs.\ Map)} & \textbf{Shade / Seat / Light} & \textbf{Entry \& Heat Notice} \\
+\midrule
+S1: Lai Kok (H072) & 9.6 / 6.4 & 07:48 & 0 & None (24h street) & 40\% / Yes / Good & G/F ramp; no heat sign \\
+S2: WTS-Chuk Yuen & 23.6 / 15.7 & 18:10 & 53 / 0 (lift) & Unposted; 06:30-23:30 & 50\% / Yes / Good & H013 sign (22:00); H010 none \\
+S3: Lam Tin (H067) & 21.6 / 14.4 & 21:46 & 93 & E1 repair; 06:00-23:30 & 80\% / Yes / Good & 2/F lift ok; sign unrecorded \\
+S4: Sai Ying Pun (H099) & 10.1 / 6.7 & 05:17 (esc.) & Unrecorded & Plaque 06:00-00:15 & 40\% / Few / Esc. lit & Door/heat notice unlocated \\
+\bottomrule
+\multicolumn{7}{@{}L{16.8cm}@{}}{\scriptsize\textit{Notes:} Model predicts 14:00 physiological time at $0.8\,\text{m\,s}^{-1}$ (older) and $1.2\,\text{m\,s}^{-1}$ (adult). S2 spans H013 to H010 (H010 Mon-Sat 08:00-22:00). S2-S3 mall hours are from Amap (Tak Tin Plaza 06:00-23:30; Kai Tin 07:00-20:00 noted); no mall closing notices were posted on-site.}
+\end{tabular}
+\end{table}
+
+% =====================================================================
+% SECTION 4: DISCUSSION AND GOVERNANCE FRAMEWORK
+% =====================================================================
+\section{Discussion and Governance Framework}
+
+\subsection{Why Topography, Public Housing, and Signage Shape Inequity}
+Flat 720 m circles overstate step-free overnight reach more than threefold (26.8\% compared with 7.4\%). Older walkers who reach a shelter at 23:00 still spend 98.8\% of their trip outdoors while malls lock during multi-night heatwaves \citep{he2022,chen2025}. Even after controlling for density, shelter placement underserves 346,835 poor seniors across hillside and superblock PRH estates in Kwun Tong, Kwai Tsing, Tuen Mun, and Eastern. Studies in Phoenix and Barcelona note similar gaps \citep{fraser2018,watkins2024,mezaparra2026}, yet Hong Kong's podium estates steepen physical barriers. Field checks show how daytime mall lifts mask night stairs, repairs cut vertical links, and weak signage hides open entrances.
+
+\subsection{Track-and-Manage Governance Framework}
+Closing these gaps requires operational coordination rather than new buildings. Opening Lai Kok (H072) overnight first, followed by Chuk Yuen (H010), On Ting/Yau Oi (H100), and Cheung Ching (H049), removes Kwai Tsing's 0.0\% step-free deficit using existing HAD halls \citep{penchansky1981}. Opening 24-hour paths at Tung Chung (H023), adding lift signs at Kwai Shing (H105), placing benches along climbs, and posting shelter signs with mall closing hours would recover severed routes. Pairing HAD attendance logs with Hospital Authority heat admissions across control estates in a Difference-in-Differences (DID) audit would measure clinical effect \citep{dearman2025,guo2026}.
+
+\subsection{Strengths and Limitations}
+Combining 3D routing with cross-validated $T_{\min}$ mapping ($R^2 = 0.893$), multilevel controls, Pareto enumeration, and walks overcomes flat-buffer limits. Still, LSUG regressions retain ecological and MAUP bounds, while 2021 Census counts lag recent aging. Travel time measures potential reach rather than occupancy, indoor cooling quality, or overnight reluctance \citep{lai2023,greenpeace2025}. Exposed stairs also call for mobile wet-bulb globe temperature sampling. Because November walks left H067 signs unrecorded and H099's door unlocated, repeat checks during warning nights remain needed.
+
+% =====================================================================
+% SECTION 5: CONCLUSION
+% =====================================================================
+\section{Conclusion}
+
+Hong Kong's warming summer nights leave overnight shelters largely out of reach for older adults. Only 10.0\% reach an overnight shelter within 15 minutes at 23:00, and step-free access drops to 7.4\%. Density explains the raw pro-poor pattern and hides a Public-Rental Housing Paradox affecting 346,835 poor estate seniors. Opening Lai Kok and priority estate halls overnight, adding clear signs and 24-hour walkways, and tracking admissions via DID offer direct gains.
+
+% =====================================================================
+% DATA AVAILABILITY & GENERATIVE AI DISCLOSURE
+% =====================================================================
+\section*{Data Availability, Reproducibility, and Generative AI Disclosure}
+\vspace{-3pt}
+{\small\setstretch{1.05}
+\textbf{Data and Code Availability:} All datasets come from public HKSAR portals (C\&SD, Lands Department CSDI, HAD, and HKO), with no human-subject collection. Python scripts, SHA-256 ledgers, CSV tables, Appendix~S1-S3 datasets, 30 November 2026 field logs, and XeLaTeX build files are archived at \url{https://github.com/ACC-zdy/HK_heat_shelters}.
+
+\textbf{Generative AI Disclosure:} Per MHCD7001 guidelines and APA 7th rules \citep{mcadoo2023}, OpenAI Codex, Google Gemini, and Grammarly were used for Python refactoring, LaTeX formatting, and English grammar checks rather than unassisted text generation. Danyang Zhang designed the study, conducted the 30 November 2026 fieldwork, verified all outputs, and accepts full responsibility.
+}
+
+% =====================================================================
+% REFERENCES
+% =====================================================================
+\bibliographystyle{apalike}
+{\footnotesize\setlength{\bibsep}{0.2pt plus 0.1pt}\setstretch{0.95}
+\bibliography{references}
+}
+
+% =====================================================================
+% SUPPLEMENTARY INFORMATION (APPENDIX S1-S3)
+% =====================================================================
+\ifincludeappendix
+\clearpage
+\appendix
+\renewcommand{\thetable}{S\arabic{table}}
+\setcounter{table}{0}
+\renewcommand{\thesection}{S\arabic{section}}
+\setcounter{section}{0}
+
+{\noindent\large\bfseries\color{hkunavy}Supplementary Information (Appendix S1-S3)}
+\vspace{2pt}
+{\color{hkunavy}\hrule height 1.0pt}
+\vspace{4pt}
+
+\section{Multivariable Ecological Confounding and Fixed-Effects Robustness}
+Table~\ref{tab:s1} lists complete regression estimates behind Figure~\ref{fig:equity}b across 1,744 complete-case LSUGs. It compares unadjusted and adjusted 23:00 physiological logistic models (18-district clustered SEs), step-free 23:00 logistic odds, and 18-district fixed-effects OLS on log shortest walking distance (HC3 robust SEs).
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Full ecological regression results across 1,744 populated LSUGs (continuous covariates standardized to 1 SD).}}
+\label{tab:s1}
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}L{3.75cm}R{1.1cm}R{2.45cm}R{2.45cm}R{2.45cm}R{2.55cm}@{}}
+\toprule
+\textbf{Covariate} & \textbf{1 SD Unit} & \textbf{Unadj. Phys. 23:00} & \textbf{Adj. Phys. 23:00} & \textbf{Adj. Step-Free 23:00} & \textbf{18-Dist. FE Log-Dist.} \\
+ & & \textbf{OR (95\% CI)} & \textbf{aOR (95\% CI)} & \textbf{aOR (95\% CI)} & \textbf{\% Dist. Change ($p$)} \\
+\midrule
+Older pop. density (log) & 1.888 & 2.76 (1.96-3.86)$^{***}$ & 2.42 (1.80-3.25)$^{***}$ & 2.12 (1.52-2.97)$^{***}$ & $-19.3\%$ ($<0.001$) \\
+Single-person HH share & 0.103 & 1.95 (1.71-2.21)$^{***}$ & 1.55 (1.17-2.05)$^{**}$ & 1.52 (1.13-2.05)$^{**}$ & $-5.6\%$ ($0.002$) \\
+Summer nocturnal $T_{\min}$ ($^\circ\text{C}$) & 0.442 & 2.40 (1.69-3.41)$^{***}$ & 1.30 (0.75-2.25) & 0.90 (0.42-1.93) & $-15.6\%$ ($<0.001$) \\
+Non-exclusive rooms ($>0$) & Binary & 1.81 (0.90-3.65) & 1.21 (0.57-2.60) & 0.92 (0.41-2.10) & $-11.2\%$ ($0.002$) \\
+Older population share & 0.072 & 1.29 (1.05-1.59)$^{*}$ & 0.94 (0.68-1.29) & 1.13 (0.77-1.64) & $+3.0\%$ ($0.036$) \\
+Terrain elevation $Z$ (m) & 47.99 & 0.37 (0.15-0.93)$^{*}$ & 0.87 (0.45-1.69) & 0.74 (0.32-1.72) & $-12.6\%$ ($<0.001$) \\
+Median HH income (log) & 0.526 & 0.60 (0.38-0.95)$^{*}$ & 0.86 (0.51-1.45) & 1.04 (0.53-2.08) & $+8.2\%$ ($<0.001$) \\
+Public rental HH share & 0.303 & 0.90 (0.69-1.17) & 0.84 (0.63-1.14) & 0.88 (0.66-1.18) & $+4.5\%$ ($0.004$) \\
+\midrule
+Model fit / diagnostics & & Pseudo-$R^2$: 0.001-0.073 & Pseudo-$R^2$: 0.135 & Pseudo-$R^2$: 0.080 & OLS $R^2$: 0.344 \\
+\bottomrule
+\multicolumn{6}{@{}L{16.8cm}@{}}{\scriptsize\textit{Notes:} Logistic models use binary LSUG coverage ($\ge 50\%$ older population within 15 min) with 18-district clustered SEs ($^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$). Deviance-residual Moran's $I = 0.624$ ($p = 0.005$, 199 permutations). OLS FE includes 17 district fixed effects and HC3 SEs; positive \% change indicates longer walking distance to nearest overnight shelter.}
+\end{tabular}
+\end{table}
+
+\section{Physiological Sensitivity Matrix and 18-District Accessibility Ledger}
+Table~\ref{tab:s2a} shows that 23:00 physiological reach changes by only 0.10 percentage points between Mild, Primary, and Strict stair-and-lift settings. By contrast, flat walking gait speed ($0.6$-$1.0\,\text{m\,s}^{-1}$) moves reach across an 8-point span. Table~\ref{tab:s2b} breaks down coverage metrics across all 18 districts.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Sensitivity of 15-minute physiological 3D coverage across five walking-impedance profiles.}}
+\label{tab:s2a}
+\scriptsize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}L{7.2cm}R{2.1cm}R{1.6cm}R{2.1cm}R{1.6cm}@{}}
+\toprule
+\textbf{Physiological Impedance Profile} & \textbf{14:00 Older} & \textbf{14:00 \%} & \textbf{23:00 Older} & \textbf{23:00 \%} \\
+\midrule
+Mild (0.8 m/s; stair 0.45/0.55 m/s; lift 15 s) & 198,900 & 13.70\% & 146,003 & 10.06\% \\
+\textbf{Primary (0.8 m/s; stair 0.30/0.40 m/s; lift 30 s)} & \textbf{198,273} & \textbf{13.66\%} & \textbf{145,376} & \textbf{10.02\%} \\
+Strict (0.8 m/s; stair 0.22/0.30 m/s; lift 60 s) & 197,480 & 13.61\% & 144,583 & 9.96\% \\
+Slower frail gait (0.6 m/s; primary vertical penalties) & 123,919 & 8.54\% & 92,432 & 6.37\% \\
+Faster older gait (1.0 m/s; primary vertical penalties) & 262,954 & 18.12\% & 203,277 & 14.01\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Complete 18-district heat-shelter accessibility, uncovered elderly burden, and PRH share (sorted by 23:00 physiological coverage).}}
+\label{tab:s2b}
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}L{3.0cm}R{1.4cm}R{1.2cm}R{1.2cm}R{1.2cm}R{1.2cm}R{1.2cm}R{1.2cm}R{1.55cm}R{1.1cm}@{}}
+\toprule
+\textbf{District} & \textbf{Older Pop.} & \textbf{2D 720m} & \textbf{14:00 Flat} & \textbf{14:00 Phys} & \textbf{23:00 Flat} & \textbf{23:00 Phys} & \textbf{23:00 BF} & \textbf{Uncov. 23:00} & \textbf{PRH \%} \\
+\midrule
+Islands & 26,506 & 27.8\% & 0.0\% & 0.0\% & 0.0\% & 0.0\% & 0.0\% & 26,506 & 30.3\% \\
+Tuen Mun & 97,374 & 14.9\% & 4.0\% & 4.0\% & 4.0\% & 4.0\% & 2.5\% & 93,474 & 29.4\% \\
+Kwun Tong & 143,825 & 23.9\% & 10.7\% & 7.2\% & 7.7\% & 4.2\% & 6.2\% & 137,856 & 62.3\% \\
+Eastern & 125,968 & 10.0\% & 5.5\% & 5.5\% & 5.5\% & 5.5\% & 4.2\% & 119,081 & 25.7\% \\
+Wong Tai Sin & 93,411 & 65.1\% & 31.7\% & 30.6\% & 8.8\% & 7.3\% & 7.3\% & 86,601 & 51.1\% \\
+Kwai Tsing & 110,354 & 13.8\% & 8.7\% & 8.5\% & 8.7\% & 8.5\% & 0.0\% & 100,958 & 60.7\% \\
+Sha Tin & 138,464 & 12.4\% & 9.3\% & 8.7\% & 9.3\% & 8.7\% & 8.4\% & 126,492 & 35.6\% \\
+North & 55,631 & 20.2\% & 9.2\% & 9.2\% & 9.2\% & 9.2\% & 9.2\% & 50,520 & 16.8\% \\
+Tai Po & 58,461 & 51.6\% & 39.4\% & 39.2\% & 9.6\% & 9.6\% & 8.2\% & 52,824 & 15.3\% \\
+Southern & 56,789 & 31.1\% & 12.3\% & 10.6\% & 12.3\% & 10.6\% & 10.6\% & 50,800 & 32.2\% \\
+Tsuen Wan & 57,948 & 13.3\% & 10.8\% & 10.6\% & 10.8\% & 10.6\% & 10.7\% & 51,801 & 26.6\% \\
+Sai Kung & 81,188 & 33.3\% & 28.1\% & 20.5\% & 16.7\% & 10.8\% & 14.5\% & 72,388 & 17.6\% \\
+Central \& Western & 45,491 & 42.9\% & 24.4\% & 12.7\% & 24.4\% & 12.7\% & 8.5\% & 39,714 & 4.9\% \\
+Kowloon City & 82,459 & 28.5\% & 16.4\% & 16.4\% & 14.3\% & 14.3\% & 14.3\% & 70,644 & 30.6\% \\
+Yuen Long & 100,935 & 24.4\% & 15.9\% & 15.9\% & 15.9\% & 15.9\% & 12.6\% & 84,920 & 27.6\% \\
+Sham Shui Po & 87,935 & 35.0\% & 17.6\% & 16.8\% & 17.6\% & 16.8\% & 10.4\% & 73,180 & 44.0\% \\
+Yau Tsim Mong & 55,568 & 34.1\% & 19.2\% & 17.6\% & 18.6\% & 17.6\% & 0.0\% & 45,799 & 4.1\% \\
+Wan Chai & 33,137 & 46.2\% & 32.1\% & 32.1\% & 32.1\% & 32.1\% & 29.0\% & 22,512 & 0.0\% \\
+\midrule
+\textbf{Hong Kong Total} & \textbf{1,451,444} & \textbf{26.8\%} & \textbf{15.2\%} & \textbf{13.7\%} & \textbf{11.4\%} & \textbf{10.0\%} & \textbf{8.0\%} & \textbf{1,306,068} & \textbf{33.4\%} \\
+\bottomrule
+\multicolumn{10}{@{}L{16.8cm}@{}}{\scriptsize\textit{Note:} 23:00 BF denotes flat barrier-free 23:00 coverage (8.0\% territory-wide; physiological step-free 23:00 is 7.4\%, 106,974 covered). PRH \% is the share of older adults living in PRH-dominant ($\ge 50\%$ PRH) LSUGs.}
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Reconciled Facility Registry and Multi-Station HKO Benchmarks}
+Table~\ref{tab:s3} lists all 27 HAD-advertised heat-refuge venues (19 overnight shelters and 8 daytime-only sites) plus the 6 Pareto-frontier candidate halls from official HAD records (snapshot 27 October 2026). Nine non-advertised halls were excluded prior to optimization because of refurbishment closures (H015, H041, H074, H108) or missing hall space (H012, H050, H051, H052, H101). Table~\ref{tab:s4} compiles 18 representative HKO automatic weather stations across coastal cores, new towns, and the 955 m Tai Mo Shan reference shown in Figure~\ref{fig:districts}a.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Reconciled registry of 27 advertised HAD heat-refuge venues and 6 priority activation candidates.}}
+\label{tab:s3}
+\scriptsize
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{@{}C{0.85cm}L{2.3cm}L{5.65cm}C{1.4cm}C{1.3cm}L{3.9cm}@{}}
+\toprule
+\textbf{ID} & \textbf{District} & \textbf{Official Venue Name} & \textbf{Category} & \textbf{Ent. / Lift} & \textbf{Floor / Operational Note} \\
+\midrule
+H099 & Central \& West. & Sai Ying Pun Community Complex CH & Overnight & Yes / Yes & 3/F, 2 High Street \\
+H109 & Eastern & Causeway Bay Community Centre & Overnight & Yes / Yes & 3/F, 7 Fook Yum Road \\
+H023 & Islands & Tung Chung Community Hall & Overnight & Yes / Yes & G/F; 6.1x estate detour (0\% cov.) \\
+H045 & Kowloon City & Hung Hom Community Hall & Overnight & Yes / Yes & 1/F, KC Government Offices \\
+H105 & Kwai Tsing & Kwai Shing Community Hall & Overnight & Yes / No & Blk 6 Podium; no pub. lift (0\% BF) \\
+H067 & Kwun Tong & Lam Tin (East) Community Hall & Overnight & Yes / Yes & 2/F; steep hillside stairs \\
+H106 & North & Cheung Wah Community Hall & Overnight & Yes / No & Cheung Wah Estate, Fanling \\
+H080 & Sai Kung & Hang Hau Community Hall & Overnight & Yes / No & G/F, SK TKO Gov. Complex \\
+H021 & Sha Tin & Lung Hang Estate Community Centre & Overnight & Yes / Yes & Lung Hang Estate, Sha Tin \\
+H073 & Sham Shui Po & Shek Kip Mei Community Hall & Overnight & Yes / No & G/F, Blk 42, SKM Estate \\
+H030 & Southern & Lei Tung Community Hall & Overnight & Yes / No & Lei Tung Estate, Ap Lei Chau \\
+H095 & Tai Po & Tai Po Community Centre & Overnight & Yes / Yes & 2 Heung Sze Wui Street \\
+H088 & Tsuen Wan & Lei Muk Shue Community Hall & Overnight & Yes / No & G/F, Hong Shue House \\
+H086 & Tuen Mun & Wu Shan Road Community Hall & Overnight & Yes / Yes & 101 Wu Shan Road \\
+H011 & Wan Chai & Wan Chai Activities Centre & Overnight & Yes / Yes & LG/F, Wan Chai Market \\
+H003 & Wong Tai Sin & Fung Tak Estate Community Centre & Overnight & Yes / Yes & 111 Fung Tak Road \\
+H005 & Yau Tsim Mong & Henry G. Leong Yaumatei CC & Overnight & Yes / Yes & 60 Public Square St (0\% BF net.) \\
+H037 & Yuen Long & Tin Yiu Community Centre & Overnight & Yes / Yes & Tin Yiu Estate, Tin Shui Wai \\
+H038 & Yuen Long & Long Ping Community Hall & Overnight & Yes / No & Long Ping Estate, Yuen Long \\
+\midrule
+H043 & Kwun Tong & Sai Tso Wan Neighbourhood CC & Day-only & Yes / Yes & 81 Cha Kwo Ling Road \\
+H084 & Sai Kung & King Lam Neighbourhood CC & Day-only & Yes / No & King Lam Estate, TKO \\
+H085 & Sai Kung & The Sai Kung Jockey Club Town Hall & Day-only & Yes / No & 8 Chan Man Street \\
+H111 & Tai Po & Fu Heng Neighbourhood CC & Day-only & Yes / Yes & Fu Heng Estate, Chung Nga Rd \\
+H112 & Tai Po & Tai Wo Neighbourhood CC & Day-only & Yes / Yes & Tai Wo Estate (Top ext. BF) \\
+H113 & Tai Po & Wan Tau Tong Neighbourhood CC & Day-only & Yes / Yes & Wan Tau Tong Estate \\
+H013 & Wong Tai Sin & Wong Tai Sin Community Centre & Day-only & Yes / Yes & 104 Ching Tak St (Top ext. phys.) \\
+H026 & Wong Tai Sin & Tung Tau Community Centre & Day-only & Yes / Yes & G/F, 26 Lok Sin Rd (Top ext.) \\
+\midrule
+\textbf{H072} & \textbf{Sham Shui Po} & \textbf{Lai Kok Community Hall} & \textbf{Candidate} & \textbf{Yes / No} & \textbf{G/F; Consensus \#1 (+20.6k)} \\
+\textbf{H010} & \textbf{Wong Tai Sin} & \textbf{Chuk Yuen Estate Community Centre} & \textbf{Candidate} & \textbf{Yes / Yes} & \textbf{11 Chuk Yuen Rd (Knee / \#1 BF)} \\
+H034 & Eastern & Aldrich Bay Community Hall & Candidate & Yes / No & G/F, Oi Po House (\#1 Total eff.) \\
+H094 & Kwai Tsing & Tai Wo Hau Estate Community Centre & Candidate & Yes / No & 15 Tai Wo Hau Rd (Mid-frontier) \\
+H100 & Tuen Mun & On Ting/Yau Oi Community Centre & Candidate & Yes / Yes & On Ting Estate (\#1 Heat-Q1) \\
+H049 & Kwai Tsing & Cheung Ching Community Hall & Candidate & Yes / Yes & P1/F, Ching Ho Hse (\#1 Q1-PRH) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Representative Hong Kong Observatory automatic weather station thermal benchmarks (2021-2025 annual means).}}
+\label{tab:s4}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}C{0.9cm}L{4.95cm}R{1.2cm}R{1.95cm}R{1.85cm}R{1.85cm}R{2.3cm}@{}}
+\toprule
+\textbf{Code} & \textbf{HKO Automatic Weather Station} & \textbf{Elev. (m)} & \textbf{Summer $T_{\min}$ ($^\circ\text{C}$)} & \textbf{Hot Nights / yr} & \textbf{Consec. HN / yr} & \textbf{Very Hot Days / yr} \\
+\midrule
+HKA & HK International Airport (Chek Lap Kok) & 6 & 27.39 & 55.6 & 46.6 & 79.2 \\
+HKO & Hong Kong Observatory Headquarters & 32 & 27.32 & 54.6 & 47.6 & 53.0 \\
+HPV & Happy Valley & 5 & 27.12 & 40.0 & 29.4 & 72.8 \\
+SE1 & Kai Tak Runway Park & 4 & 27.06 & 41.6 & 33.2 & 40.8 \\
+SKG & Sai Kung & 4 & 26.79 & 22.6 & 17.0 & 51.0 \\
+SSP & Sham Shui Po & 11 & 26.71 & 22.8 & 15.4 & 57.0 \\
+WTS & Wong Tai Sin & 21 & 26.66 & 25.0 & 17.0 & 66.4 \\
+KP & King's Park & 65 & 26.65 & 20.6 & 15.2 & 26.0 \\
+SHA & Sha Tin & 6 & 26.61 & 20.4 & 15.0 & 59.2 \\
+HKS & Wong Chuk Hang & 5 & 26.57 & 20.8 & 14.6 & 26.2 \\
+TU1 & Tuen Mun Children and Juvenile Home & 28 & 26.56 & 17.6 & 13.4 & 46.0 \\
+HKP & Hong Kong Park & 26 & 26.55 & 20.6 & 13.8 & 15.6 \\
+KTG & Kwun Tong & 90 & 26.52 & 18.8 & 14.0 & 42.2 \\
+TY1 & New Tsing Yi Station & 8 & 26.34 & 12.8 & 8.2 & 35.4 \\
+YLP & Yuen Long Park & 8 & 26.19 & 10.4 & 7.0 & 98.0 \\
+SSH & Sheung Shui & 10 & 26.16 & 11.2 & 7.6 & 103.2 \\
+JKB & Tseung Kwan O & 38 & 26.03 & 5.4 & 2.6 & 55.2 \\
+TMS & Tai Mo Shan (high-elevation reference) & 955 & 20.49 & 0.0 & 0.0 & 0.0 \\
+\bottomrule
+\multicolumn{7}{@{}L{16.8cm}@{}}{\scriptsize\textit{Source:} Computed from official HKO daily \texttt{CLMMINT} and \texttt{CLMMAXT} API records across 38 stations (2021-2025; retrieved 28 November 2026).}
+\end{tabular}
+\end{table}
+
+\vspace{2pt}
+\noindent\colorbox{hkubg}{%
+\begin{minipage}{\dimexpr\textwidth-2\fboxsep\relax}
+\scriptsize\setstretch{1.15}
+\textbf{Reproducibility Manifest (\texttt{HK\_heat\_shelters\_v2}):} Every table, statistic, and vector figure reproduces deterministically via four Python scripts (\texttt{fetch\_hko\_heat.py}, \texttt{run\_enhanced\_analysis.py}, \texttt{generate\_figures\_v2.py}, \texttt{audit\_manuscript.py}) from archived HKO CSVs (\texttt{data\_ext/hko\_fetch\_ledger.json}) and official C\&SD, LandsD, and HAD baseline files.
+\end{minipage}}
+
+\fi
+
+\end{document}

@@ -1,0 +1,5 @@
+﻿stop_code,fac_id,venue_name,date_time,model_dist_m,model_ascent_m,model_flat_sec_08ms,model_phys14_sec_08ms,model_phys23_sec_08ms,observed_walk_sec,observed_pace_note,entrance_floor_verified,step_free_verified_YN,lift_working_YN,stair_count_approx,mall_or_passage_closing_time,heat_shelter_signage_YN,shade_cover_pct,benches_along_route_YN,photo_ids_taken,field_notes
+S1,H072,丽阁社区会堂,2026-11-29 ,455.7,0.6,569.6,573.9,573.9,,,,,,,,,,,S1-01..S1-05,
+S2,H010,黄大仙社区中心(H013) -> 竹园邨社区中心(H010),2026-11-29 ,957.7,32.5,1197.1,1415.2,1458.6,,,,,,,,,,,S2-01..S2-05,
+S3,H067,蓝田(东区)社区会堂,2026-11-29 ,832.1,45.0,1040.1,1298.1,1298.1,,,,,,,,,,,S3-01..S3-05,
+S4,H099,西营盘社区综合大楼社区会堂,2026-11-29 ,379.8,31.4,474.8,604.4,642.2,,,,,,,,,,,S4-01..S4-05,

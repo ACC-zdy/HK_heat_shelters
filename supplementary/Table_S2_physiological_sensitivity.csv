@@ -1,0 +1,6 @@
+profile,day14_older,day14_pct,night23_older,night23_pct
+"Mild (0.8 m/s, stair 0.45/0.55, lift 15s)",198900.0,13.7,146003.2,10.06
+"Primary (0.8 m/s, stair 0.30/0.40, lift 30s)",198272.9,13.66,145376.1,10.02
+"Strict (0.8 m/s, stair 0.22/0.30, lift 60s)",197479.9,13.61,144583.1,9.96
+"Slower older gait (0.6 m/s, primary vertical)",123919.0,8.54,92431.7,6.37
+"Faster older gait (1.0 m/s, primary vertical)",262954.4,18.12,203277.1,14.01

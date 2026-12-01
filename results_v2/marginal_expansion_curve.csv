@@ -1,0 +1,19 @@
+strategy,k_added,added_id,added_name,district,marginal_older_phys,cum_older_phys,cum_pct_phys
+extension,1,H026,Tung Tau Community Centre,Wong Tai Sin,11270.7,156646.8,10.79
+extension,2,H013,Wong Tai Sin Community Centre,Wong Tai Sin,8535.0,165181.8,11.38
+extension,3,H112,Tai Wo Neighbourhood Community Centre,Tai Po,8325.5,173507.3,11.95
+extension,4,H084,King Lam Neighbourhood Community Centre,Sai Kung,6755.0,180262.3,12.42
+extension,5,H111,Fu Heng Neighbourhood Community Centre,Tai Po,4873.9,185136.2,12.76
+extension,6,H043,Sai Tso Wan Neighbourhood Community Centre,Kwun Tong,4340.7,189476.9,13.05
+extension,7,H113,Wan Tau Tong Neighbourhood Community Centre,Tai Po,4064.0,193540.9,13.33
+extension,8,H085,The Sai Kung Jockey Club Town Hall,Sai Kung,1061.0,194601.9,13.41
+activation,1,H072,Lai Kok Community Hall,Sham Shui Po,20597.0,165973.1,11.44
+activation,2,H034,Aldrich Bay Community Hall,Eastern,15016.0,180989.1,12.47
+activation,3,H010,Chuk Yuen Estate Community Centre,Wong Tai Sin,14492.0,195481.1,13.47
+activation,4,H077,Quarry Bay Community Hall,Eastern,13803.6,209284.7,14.42
+activation,5,H022,Mong Kok Community Hall,Yau Tsim Mong,13036.0,222320.7,15.32
+activation,6,H016,Tsz Wan Shan Community Hall,Wong Tai Sin,12738.0,235058.7,16.19
+activation,7,H094,Tai Wo Hau Estate Community Centre,Kwai Tsing,12483.9,247542.7,17.05
+activation,8,H100,On Ting/Yau Oi Community Centre,Tuen Mun,11950.0,259492.7,17.88
+activation,9,H025,North Point Community Hall,Eastern,11524.5,271017.1,18.67
+activation,10,H017,Sha Kok Community Hall,Sha Tin,11068.9,282086.1,19.43

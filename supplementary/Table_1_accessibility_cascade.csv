@@ -1,0 +1,9 @@
+stage,n_sites,older_covered,older_pct,older_uncovered,all_pop_pct
+Stage 1: Straight-line 720 m (all 27 sites),27,388395.3,26.76,1063048.7,25.23
+Stage 2: Flat 3D network 14:00 (0.8 m/s),27,219913.4,15.15,1231530.6,13.95
+Stage 3: Physiological 3D network 14:00 (slope+stair+lift),27,198272.9,13.66,1253171.1,12.47
+"Decomposition: Physiological 3D at 23:00, all 27 open",27,194601.9,13.41,1256842.1,12.2
+Reference: Flat 3D network 23:00 (19 overnight sites),19,165494.4,11.4,1285949.6,10.32
+Stage 4: Physiological 3D network 23:00 (19 overnight sites),19,145376.1,10.02,1306067.9,8.95
+Stage 5a: Step-free flat 3D network 23:00 (19 sites),19,116319.6,8.01,1335124.4,7.09
+Stage 5b: Step-free physiological 3D network 23:00 (19 sites),19,106974.1,7.37,1344469.9,6.41

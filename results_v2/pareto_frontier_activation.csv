@@ -1,0 +1,6 @@
+strategy,idx_a,idx_b,id_a,id_b,name_a,name_b,dist_a,dist_b,added_older_flat,added_older_phys,added_q1_phys,added_q1prh_phys,added_q1_flat,added_q1prh_flat,added_bf_flat,added_person_hn_phys,added_q1_person_hn_phys,added_risk_score_phys
+activation,33,71,H034,H072,Aldrich Bay Community Hall,Lai Kok Community Hall,Eastern,Sham Shui Po,35406.0,35613.0,17461.0,13074.0,17461.0,13074.0,35827.0,61958.59681447034,30334.50810982591,71324.40394002442
+activation,9,71,H010,H072,Chuk Yuen Estate Community Centre,Lai Kok Community Hall,Wong Tai Sin,Sham Shui Po,34381.0,35089.0,23011.0,20262.0,23011.0,20262.0,36643.0,58011.61813167842,38781.88069798821,75110.60102661778
+activation,71,93,H072,H094,Lai Kok Community Hall,Tai Wo Hau Estate Community Centre,Sham Shui Po,Kwai Tsing,32873.904802021905,33080.904802021905,24724.0,22502.0,24724.0,22502.0,33734.904802021905,47000.49559607215,34701.84998523317,68417.56818070952
+activation,71,99,H072,H100,Lai Kok Community Hall,On Ting/Yau Oi Community Centre,Sham Shui Po,Tuen Mun,32340.0,32547.0,25718.0,23496.0,25718.0,23496.0,33201.0,55558.400643898385,43810.1393711491,75076.03319776975
+activation,48,71,H049,H072,Cheung Ching Community Hall,Lai Kok Community Hall,Kwai Tsing,Sham Shui Po,31025.32759910247,31232.32759910247,25783.0,23561.0,25783.0,23561.0,31886.32759910247,47462.23021083398,38003.75003810956,67731.88205304122

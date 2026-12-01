@@ -1,0 +1,475 @@
+{
+  "retrieved_utc": "2026-11-28T06:23:34Z",
+  "stations_parsed": 93,
+  "series_fetched": 78,
+  "ledger": [
+    {
+      "station": "CWB",
+      "dataType": "CLMMINT",
+      "sha256": "6101da4ac0c20a41905fe4a51e4d01ac311b915833606e49e285fb8cbe76bfe7",
+      "n_rows": 2892
+    },
+    {
+      "station": "CWB",
+      "dataType": "CLMMAXT",
+      "sha256": "806f2935ce9f768db243660debfbd0777146656fbbf84266c5226e26fb3141a1",
+      "n_rows": 2892
+    },
+    {
+      "station": "HKP",
+      "dataType": "CLMMAXT",
+      "sha256": "4a92ea89160277d536d55d7b3c88d6e2f9ea13605832a55d89022e31d574656e",
+      "n_rows": 6971
+    },
+    {
+      "station": "HKP",
+      "dataType": "CLMMINT",
+      "sha256": "e0074be857be01bbbf827399dc0061672b954f98effe0488f8a490a02c4f0d4c",
+      "n_rows": 6971
+    },
+    {
+      "station": "HKA",
+      "dataType": "CLMMINT",
+      "sha256": "c21e307eb9911f911b131927b92267d8ed8a4a8d7505510eebb85a48c9214399",
+      "n_rows": 10745
+    },
+    {
+      "station": "CCH",
+      "dataType": "CLMMINT",
+      "sha256": "4fff9fe0353f9768ce4a76434c5ea139f337bb339144b3cb284a63684c0447ee",
+      "n_rows": 12632
+    },
+    {
+      "station": "HKA",
+      "dataType": "CLMMAXT",
+      "sha256": "26c9dbd8e8d00d4d8c5efe58cb66368a7dee4cf22b80dd603f621b62c2a614be",
+      "n_rows": 10745
+    },
+    {
+      "station": "CCH",
+      "dataType": "CLMMAXT",
+      "sha256": "b1e1d302144383380667be032f4bac28b19c9df895079df22763c5e14ecc60de",
+      "n_rows": 12632
+    },
+    {
+      "station": "HKO",
+      "dataType": "CLMMAXT",
+      "sha256": "175c36d6e8e32f5e14e85bf8703bb2047e8f4dcd0be2c700ef9396eded326e54",
+      "n_rows": 49613
+    },
+    {
+      "station": "HPV",
+      "dataType": "CLMMINT",
+      "sha256": "b83751a3df13c3a789be1ab881033b7522d88aa589c9ea1c10721ce56213ac08",
+      "n_rows": 6544
+    },
+    {
+      "station": "HPV",
+      "dataType": "CLMMAXT",
+      "sha256": "ce9ad4d6d25358ba8bb2e49fcb017d16daf72062f0268f7d64079b93c05118d5",
+      "n_rows": 6544
+    },
+    {
+      "station": "KLT",
+      "dataType": "CLMMINT",
+      "sha256": "ae290361868bd3e54de4bd72a91896d4c32dbbd07d3eafb98740746d33e46649",
+      "n_rows": 6778
+    },
+    {
+      "station": "KLT",
+      "dataType": "CLMMAXT",
+      "sha256": "ec4b341e90a2ee0ad5e5373166e5250611a8f83ecb8089d80f0f984e01715210",
+      "n_rows": 6778
+    },
+    {
+      "station": "HKS",
+      "dataType": "CLMMINT",
+      "sha256": "afd5d41586e022399d3e49e026046fe091ac8dfc740384c4aa0a6c5e31e88dd3",
+      "n_rows": 13606
+    },
+    {
+      "station": "HKO",
+      "dataType": "CLMMINT",
+      "sha256": "cb539f63967910633511e535b0c1e0d6390116584a42c3ad8ea4d3a645db2120",
+      "n_rows": 49613
+    },
+    {
+      "station": "HKS",
+      "dataType": "CLMMAXT",
+      "sha256": "788ba728964090307fed4aa1a725044c43b04d82de8f66b151b5852d641c1103",
+      "n_rows": 13606
+    },
+    {
+      "station": "JKB",
+      "dataType": "CLMMINT",
+      "sha256": "52ef40c5a8776c71131e7f8f616ce95c776e7af001db82eee51eab56ff0ca817",
+      "n_rows": 12754
+    },
+    {
+      "station": "JKB",
+      "dataType": "CLMMAXT",
+      "sha256": "433b7cab68daf4ac418f3a8c10519b496989d6bba8095e87a86d627fd5c9f6c9",
+      "n_rows": 12754
+    },
+    {
+      "station": "KSC",
+      "dataType": "CLMMINT",
+      "sha256": "5f1c28a23f52a4fef25535a129ac9e7b9be10d38b68d1a47176e18b41df382c0",
+      "n_rows": 6666
+    },
+    {
+      "station": "KSC",
+      "dataType": "CLMMAXT",
+      "sha256": "c03b8b1c906a2a0b3d6fde5a677581631e91e538589dad99b866f3fdb7ab52e5",
+      "n_rows": 6666
+    },
+    {
+      "station": "KTG",
+      "dataType": "CLMMINT",
+      "sha256": "16df26045050492d8c47593a738ac57f935cee2bac6ca794d2b3787da24f77b2",
+      "n_rows": 6209
+    },
+    {
+      "station": "KTG",
+      "dataType": "CLMMAXT",
+      "sha256": "18cf0c3fc88c6d9cf37cfb85671f502acefdd58715032710613fcada917c0879",
+      "n_rows": 6209
+    },
+    {
+      "station": "KP",
+      "dataType": "CLMMINT",
+      "sha256": "bdab05864a5e2b70c8ba61a62cfe0e954809c3ab49cb75259617d478b07f269c",
+      "n_rows": 12541
+    },
+    {
+      "station": "KP",
+      "dataType": "CLMMAXT",
+      "sha256": "16f04d67b909c21014f434ef10c53e05f4efa778bc63ef21800a2860f91bec3d",
+      "n_rows": 12541
+    },
+    {
+      "station": "NGP",
+      "dataType": "CLMMINT",
+      "sha256": "ccdb067b47530a9de9d819e0fa4b1723f0f91384bdd7eb6fb094aecdcf9956f6",
+      "n_rows": 8462
+    },
+    {
+      "station": "NGP",
+      "dataType": "CLMMAXT",
+      "sha256": "ab5a8a1403f7df92e515218cd2458c6c67c9678758192faf19fc9b9aba8c19ea",
+      "n_rows": 8462
+    },
+    {
+      "station": "LFS",
+      "dataType": "CLMMINT",
+      "sha256": "b9deb60ba82876951d28ec81c5e657bfa5eac2c64af858b4864dfd18d8fe87bb",
+      "n_rows": 15006
+    },
+    {
+      "station": "LFS",
+      "dataType": "CLMMAXT",
+      "sha256": "c290b4e6364f5173d4981d33c38426605c771bf6a3a270c69822ef277a93dc6b",
+      "n_rows": 15006
+    },
+    {
+      "station": "PEN",
+      "dataType": "CLMMINT",
+      "sha256": "8f1f830d50d057ad8ebb42962a71a0f8fa7e2e542a0ed9c2bf755e15551429a0",
+      "n_rows": 8188
+    },
+    {
+      "station": "SE1",
+      "dataType": "CLMMINT",
+      "sha256": "9986a185291f53296af270e735fe43d0f070d924bd55c683e7d8e5f45e77246b",
+      "n_rows": 4337
+    },
+    {
+      "station": "SE1",
+      "dataType": "CLMMAXT",
+      "sha256": "f37ef0fead9040c1b507e6b19f322faf415bda85784ac8f00799b4040db6cff9",
+      "n_rows": 4337
+    },
+    {
+      "station": "PEN",
+      "dataType": "CLMMAXT",
+      "sha256": "69c3331ba3eb694372af38317607fdf40609b1b625a43a9e83f4475328326cbf",
+      "n_rows": 8188
+    },
+    {
+      "station": "PLC",
+      "dataType": "CLMMINT",
+      "sha256": "90f222315b0fbe472eb14d0b11b5203d14592c5747620f346054d986a05b2d7b",
+      "n_rows": 12357
+    },
+    {
+      "station": "PLC",
+      "dataType": "CLMMAXT",
+      "sha256": "e9c854ba00b9b2b1cddd0781e56c39bd8e9dfe0902cf5a22ef11ab467aad9789",
+      "n_rows": 12357
+    },
+    {
+      "station": "SEK",
+      "dataType": "CLMMINT",
+      "sha256": "2783c9d58db6b05c0ff46a22dbb83514b8e5c795ba5f64fff6719e759f99beac",
+      "n_rows": 10927
+    },
+    {
+      "station": "SEK",
+      "dataType": "CLMMAXT",
+      "sha256": "d708eae8484ee13e64ac420a5f5cab7da07faaaa08bfab638dda5c8043e2d1e4",
+      "n_rows": 10927
+    },
+    {
+      "station": "SHA",
+      "dataType": "CLMMAXT",
+      "sha256": "3729b512f4cb382bd434fa005cda0d9cc93c4e94f579ae0e0911f62f252a0d3e",
+      "n_rows": 15371
+    },
+    {
+      "station": "SHA",
+      "dataType": "CLMMINT",
+      "sha256": "ec0baaf6d63d45b41eae6752b8420c6e76f318b71dcaefcb6e814ab27eea0406",
+      "n_rows": 15371
+    },
+    {
+      "station": "SKW",
+      "dataType": "CLMMINT",
+      "sha256": "2ed82966be866511ac196ef257f6a73b3feb775bf48de5ecfcb1246180638551",
+      "n_rows": 6971
+    },
+    {
+      "station": "SSH",
+      "dataType": "CLMMINT",
+      "sha256": "51337b27dfd5cd3ba51f3dbd2194e2dee9bec5b9ad039f4eb7c77326af686e33",
+      "n_rows": 8127
+    },
+    {
+      "station": "SKG",
+      "dataType": "CLMMINT",
+      "sha256": "fee76e3fe10c0618d194e4f956dda60e01b5a66f610f407c98b58a95979d56f9",
+      "n_rows": 12267
+    },
+    {
+      "station": "SSP",
+      "dataType": "CLMMINT",
+      "sha256": "125ae974b6299844e46cbc528d3d8de81a291d94efb4780f3833ad30f7e59710",
+      "n_rows": 6058
+    },
+    {
+      "station": "SKG",
+      "dataType": "CLMMAXT",
+      "sha256": "5d4756c6f7517a151ce4d26e11ed1264ec92c8e1341103e7623f51754b91c17f",
+      "n_rows": 12267
+    },
+    {
+      "station": "SSP",
+      "dataType": "CLMMAXT",
+      "sha256": "4dcc254406d6c1a4a1a834e12669e5ae528e40604e0c17219da6211abacaa64c",
+      "n_rows": 6058
+    },
+    {
+      "station": "SSH",
+      "dataType": "CLMMAXT",
+      "sha256": "96aa0d9cadf4cca67fcbc67dfebb9f8d13b56bf2cc9e2d0be6300bebc1af6b89",
+      "n_rows": 8127
+    },
+    {
+      "station": "STY",
+      "dataType": "CLMMAXT",
+      "sha256": "b654412530d1297e4f67fdbfce2b7a42a7934f5dfaf6fc7970a78ef9e88e8d25",
+      "n_rows": 6332
+    },
+    {
+      "station": "STY",
+      "dataType": "CLMMINT",
+      "sha256": "d317d041ad892547baea03d055c9e6575ba933fa6b3c0aba65314739cf02f383",
+      "n_rows": 6332
+    },
+    {
+      "station": "SKW",
+      "dataType": "CLMMAXT",
+      "sha256": "5bf0068e94a1caa6373a8d9b222b355dc8781a155991cd9db97319f6b9844743",
+      "n_rows": 6971
+    },
+    {
+      "station": "TC",
+      "dataType": "CLMMINT",
+      "sha256": "ad9c47a36200d48346d00a3251553439db460b0e3cb738e885d763c93b04ed08",
+      "n_rows": 10562
+    },
+    {
+      "station": "TC",
+      "dataType": "CLMMAXT",
+      "sha256": "c78b18f8df666866cd26d819b1d0079138b1d7815a446fc4759267718668d893",
+      "n_rows": 10562
+    },
+    {
+      "station": "TPO",
+      "dataType": "CLMMINT",
+      "sha256": "3e627fc0c67e4ea9e96c62a5865444fbeae03251942909c6412b0e6ecb7cca43",
+      "n_rows": 8707
+    },
+    {
+      "station": "TU1",
+      "dataType": "CLMMINT",
+      "sha256": "64ee51e3e279ffa9d8a09156894c1b2f6f2c468c0be4db839ddca19d7da7e0d2",
+      "n_rows": 7244
+    },
+    {
+      "station": "TMS",
+      "dataType": "CLMMINT",
+      "sha256": "0f9a002d49b848dd259170f1e08759aed2cce7f28264782fad7248fbae6d297d",
+      "n_rows": 10896
+    },
+    {
+      "station": "TPO",
+      "dataType": "CLMMAXT",
+      "sha256": "d92a36947dca402801f1c4ef303a1f40bd97dc066738f6116f1f933d2b2d59ea",
+      "n_rows": 8707
+    },
+    {
+      "station": "TMS",
+      "dataType": "CLMMAXT",
+      "sha256": "7a362cf03ab18f01aeee36689265ce04096164b8e08bb273b045e36993954546",
+      "n_rows": 10896
+    },
+    {
+      "station": "TKL",
+      "dataType": "CLMMAXT",
+      "sha256": "36134dfba79327c1835b51b90b929fc40c5eaf631b95055ec16b90a5b5d09d33",
+      "n_rows": 14032
+    },
+    {
+      "station": "TKL",
+      "dataType": "CLMMINT",
+      "sha256": "dba0963d4d72871be1d2ecef1a9230e6b94f465d6180866b4550d1711a496212",
+      "n_rows": 14032
+    },
+    {
+      "station": "TU1",
+      "dataType": "CLMMAXT",
+      "sha256": "b9d4012f01bcf8c7e508aed3f20a4cb2fbf26eecfcfdafb0f33438dd0cc3b366",
+      "n_rows": 7244
+    },
+    {
+      "station": "TW",
+      "dataType": "CLMMINT",
+      "sha256": "4fcd5214ed70295d0e084e64aa9c9a144fb53789ea8b1d98caa642d4e047bf55",
+      "n_rows": 5808
+    },
+    {
+      "station": "TW",
+      "dataType": "CLMMAXT",
+      "sha256": "29d6d9b94fe0bf7e9825fd19e7e3f8c6ed6f45eacce2900063c03699feef85fc",
+      "n_rows": 5808
+    },
+    {
+      "station": "TY1",
+      "dataType": "CLMMINT",
+      "sha256": "8672c5d0b9ab43c827e5db5e86fc8a5fc37cebab14c672f8f3eda3b4e8156c4a",
+      "n_rows": 5905
+    },
+    {
+      "station": "TY1",
+      "dataType": "CLMMAXT",
+      "sha256": "52075ea89119aab5d9bfc43de60bf9c6e6c8ffbe415e2e07bc42dc76f8dba25d",
+      "n_rows": 5905
+    },
+    {
+      "station": "TWN",
+      "dataType": "CLMMINT",
+      "sha256": "35fb998940f18b3edfc4fbb6c81a02d41fe65c684ca50a1e7e2f28d2774bc571",
+      "n_rows": 7489
+    },
+    {
+      "station": "TWN",
+      "dataType": "CLMMAXT",
+      "sha256": "23e12a27744e8b6bacd1019e2ce796535e3a76466cd2ca8c19f06364151c74fe",
+      "n_rows": 7489
+    },
+    {
+      "station": "TYW",
+      "dataType": "CLMMINT",
+      "sha256": "4444f8c9dcfde4793974dcd6641f1aa1a9bf2cae4e42aa0af9ecbc06a9430c33",
+      "n_rows": 11354
+    },
+    {
+      "station": "TYW",
+      "dataType": "CLMMAXT",
+      "sha256": "618f892afe0e5132360c223777a6873d1c44ad3f4b6a4e51bac0f1edd7471a5f",
+      "n_rows": 11354
+    },
+    {
+      "station": "VP1",
+      "dataType": "CLMMINT",
+      "sha256": "ab37fc6fa34b85d36c90536d94ff6184dbb1cce0a4db9ea90f5e1b8c8d49df7f",
+      "n_rows": 8585
+    },
+    {
+      "station": "VP1",
+      "dataType": "CLMMAXT",
+      "sha256": "09dcfe59b34a6cfd3959dd4185623c336da02bf5b845082f6eb2d843c28a0b81",
+      "n_rows": 8585
+    },
+    {
+      "station": "WTS",
+      "dataType": "CLMMINT",
+      "sha256": "64d1ab5a7a150978abfdb153e673ab0428209f84062d7a638981bbae3d9c5b8c",
+      "n_rows": 6423
+    },
+    {
+      "station": "YCT",
+      "dataType": "CLMMINT",
+      "sha256": "134615b9eae84583d9186b9c1c832b5c540c08cab989a1b90823e719dbfd1cf4",
+      "n_rows": 1675
+    },
+    {
+      "station": "WLP",
+      "dataType": "CLMMAXT",
+      "sha256": "d4946e6fd5b7484219ca186f9a434457b30c17482052c6f317ba13440579a887",
+      "n_rows": 7640
+    },
+    {
+      "station": "YCT",
+      "dataType": "CLMMAXT",
+      "sha256": "29055aa74838accd93e6f823fdebf9a8df0ee62d2f6f5270d52917404f8e6ca8",
+      "n_rows": 1675
+    },
+    {
+      "station": "WLP",
+      "dataType": "CLMMINT",
+      "sha256": "8c9ce4e0ae22e8756bb9bef3110e26876629ba9fc0fe98274ec603ed6695fa60",
+      "n_rows": 7640
+    },
+    {
+      "station": "WGL",
+      "dataType": "CLMMINT",
+      "sha256": "4fa672c9cd9df8a486d627697aff23461a692db890fca858fea2859bf0cf61b0",
+      "n_rows": 13575
+    },
+    {
+      "station": "WTS",
+      "dataType": "CLMMAXT",
+      "sha256": "558bea7d1ff36392f3fc08e47aec6c2bafa5937259443526024eb810a32fefe1",
+      "n_rows": 6423
+    },
+    {
+      "station": "WGL",
+      "dataType": "CLMMAXT",
+      "sha256": "fa75439066cf29e29eeca3c8419359cdb95b79df62074f9a5257a8a144b2d619",
+      "n_rows": 13575
+    },
+    {
+      "station": "YLP",
+      "dataType": "CLMMINT",
+      "sha256": "78dd0a3386401b550e14d58d2525ddf06913e4005c9172543051225cef20c073",
+      "n_rows": 4244
+    },
+    {
+      "station": "YLP",
+      "dataType": "CLMMAXT",
+      "sha256": "41a64d9356932d1ffb3cd8922525f498868b932e437a046f67f68ee6f6e9005f",
+      "n_rows": 4244
+    }
+  ]
+}
